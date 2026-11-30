@@ -85,7 +85,7 @@ export const PRIVATE_ROOM_PACKAGE_DETAILS: PrivateRoomPackageDetail[] = [
 			deposit: { selection: '$200', items: [] },
 			appetizers: {
 				selection: 'Pick 1',
-				items: ['Bruschetta', 'Caprese skewers', 'Chicken skewers', 'Mini quiches'],
+				items: ['Bruschetta', 'Caprese skewers', 'Mini quiches'],
 			},
 			entrees: {
 				selection: 'Pick 1',

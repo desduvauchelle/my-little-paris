@@ -2,7 +2,7 @@
 
 import type { Dictionary } from '@/i18n'
 import { BUSINESS } from '@/data/site'
-import { TIME_SLOTS, VERSAILLES_TIME_SLOTS, type PartyPackageSelection } from '@/data/party'
+import { EVENING_TIME_SLOT, EVENING_TIME_SLOT_PACKAGE_IDS, TIME_SLOTS, VERSAILLES_TIME_SLOTS, type PartyPackageSelection } from '@/data/party'
 import { onContactClick } from '@growth-engine/sdk-client'
 import { trackEvent } from '@/components/analytics/GoogleAnalytics'
 import { MailIcon, MessageIcon, PhoneIcon } from '@/components/layout/ContactIcons'
@@ -39,7 +39,12 @@ export function PartyInquiryForm({
 	onChoosePackage: () => void
 }) {
 	const isVersailles = selectedPackage?.package.id === 'versailles'
-	const timeSlots = isVersailles ? VERSAILLES_TIME_SLOTS : TIME_SLOTS
+	const hasEveningSlot = EVENING_TIME_SLOT_PACKAGE_IDS.includes(selectedPackage?.package.id ?? '')
+	const timeSlots: readonly string[] = isVersailles
+		? VERSAILLES_TIME_SLOTS
+		: hasEveningSlot
+			? [...TIME_SLOTS, EVENING_TIME_SLOT]
+			: TIME_SLOTS
 
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault()
@@ -143,7 +148,7 @@ export function PartyInquiryForm({
 					<input type="date" name="partyDate" required className={inputCls} />
 				</Field>
 				<Field label={dict['partyform.time']} required>
-					<select key={isVersailles ? 'versailles' : 'standard'} name="partyTime" required className="select w-full" defaultValue="">
+					<select key={isVersailles ? 'versailles' : hasEveningSlot ? 'standard-evening' : 'standard'} name="partyTime" required className="select w-full" defaultValue="">
 						<option value="" disabled>{dict['partyform.select.placeholder']}</option>
 						{timeSlots.map((slot) => <option key={slot}>{slot}</option>)}
 						<option>{dict['partyform.time.other']}</option>

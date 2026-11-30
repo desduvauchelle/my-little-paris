@@ -11,6 +11,7 @@ import { LINKS } from '@/data/site'
 import { LandingUpdates } from '@/components/landing/LandingUpdates'
 import { Hero } from '@/components/landing/Hero'
 import { Pillars } from '@/components/landing/Pillars'
+import { GiftCardCallout } from '@/components/landing/GiftCardCallout'
 import { Newsletter } from '@/components/landing/Newsletter'
 import { CTA } from '@/components/landing/CTA'
 import { ScrollReveal } from '@/components/landing/ScrollReveal'
@@ -55,6 +56,9 @@ export default async function HomePage({
 
 			{/* Eat / Drink / Play / Party pillars */}
 			<Pillars dict={dict} locale={locale} />
+
+			{/* Gift cards (Square, external) */}
+			<GiftCardCallout dict={dict} />
 
 			{/* The space — real venue photography, surfaced early for first-time visitors */}
 			<section className="overflow-hidden bg-base-200 py-20">

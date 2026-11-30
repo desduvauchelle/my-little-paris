@@ -64,4 +64,18 @@ describe('full-space package comparison data', () => {
 			}
 		}
 	})
+
+	it('applies the client copy changes', () => {
+		const byId = Object.fromEntries(FULL_SPACE_PACKAGE_DETAILS.map((item) => [item.id, item]))
+
+		expect(FULL_SPACE_DETAIL_ROWS.find((row) => row.id === 'entrees')?.label).toBe('Entrées')
+		expect(byId.vendome.hiddenRows).toEqual(['kids-entrees'])
+		for (const id of ['vendome', 'champs-elysee']) {
+			expect(byId[id].details['alcoholic-drinks'].selection).toBe('Beer & wine package add-on available')
+			expect(byId[id].details['celebration-extras'].selection).toBe('Available as add-on')
+		}
+		for (const id of ['champs-elysee', 'versailles']) {
+			expect(byId[id].details.drinks.items).not.toContain('Flavored sparkling water')
+		}
+	})
 })

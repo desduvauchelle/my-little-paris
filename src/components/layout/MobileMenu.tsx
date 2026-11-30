@@ -7,6 +7,7 @@ import { LanguageSwitcher } from './LanguageSwitcher'
 interface NavLink {
 	href: string
 	label: string
+	external?: boolean
 }
 
 export function MobileMenu({
@@ -74,7 +75,18 @@ export function MobileMenu({
 			{menuOpen && (
 				<div id={menuId} className="border-t border-base-200 bg-base-100 absolute top-full left-0 right-0 shadow-lg">
 					<nav aria-label={navLabel} className="container mx-auto px-4 py-4 flex flex-col gap-1">
-						{links.map((link) => (
+						{links.map((link) => link.external ? (
+							<a
+								key={link.href}
+								href={link.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="flex min-h-11 items-center text-base-content/70 hover:text-primary transition-colors"
+								onClick={() => setMenuOpen(false)}
+							>
+								{link.label}
+							</a>
+						) : (
 							<Link
 								key={link.href}
 								href={link.href}

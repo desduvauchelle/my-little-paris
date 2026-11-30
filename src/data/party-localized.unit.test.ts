@@ -4,7 +4,7 @@ import { getLocalizedPartyContent, hasPartyTranslation } from './party-localized
 
 function collectTranslatableStrings(value: unknown, path = ''): Array<{ path: string; value: string }> {
 	if (typeof value === 'string') {
-		const structuralField = /\.(id|name|badge|emoji|weekday|weekend|deposit)$/.test(path)
+		const structuralField = /\.(id|name|badge|emoji|weekday|weekend|deposit|hiddenRows\[\d+\])$/.test(path)
 		return !structuralField && /[A-Za-z]/.test(value) ? [{ path, value }] : []
 	}
 	if (Array.isArray(value)) {

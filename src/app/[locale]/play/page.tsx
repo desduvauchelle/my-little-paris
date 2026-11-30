@@ -6,6 +6,7 @@ import { localizedPath } from '@/lib/i18n-utils'
 import { buildPageMetadata } from '@/lib/seo'
 import { LINKS } from '@/data/site'
 import { PLAY_PASS, MEMBERSHIP, PLAYGROUND_POLICY } from '@/data/play'
+import { GiftCardCallout } from '@/components/landing/GiftCardCallout'
 import { ScrollReveal } from '@/components/landing/ScrollReveal'
 import { PhotoGallery } from '@/components/gallery/PhotoGallery'
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd'
@@ -96,11 +97,8 @@ export default async function PlayPage({
 							<div className="card-body">
 								<h3 className="card-title text-primary">{dict['play.rates.heading']}</h3>
 								<div className="rounded-box border border-secondary/30 bg-secondary/15 p-4 mb-3">
-									<h4 className="font-semibold text-primary mb-2">{dict['play.rates.september.heading']}</h4>
-									<ul className="space-y-2 text-sm">
-										<li>{dict['play.rates.september.eat']}</li>
-										<li>{dict['play.rates.september.play']}</li>
-									</ul>
+									<h4 className="font-semibold text-primary mb-2">{dict['play.rates.playonly.heading']}</h4>
+									<p className="text-sm">{dict['play.rates.playonly.body']}</p>
 								</div>
 								<ul className="space-y-2">
 									<li className="flex justify-between gap-4">
@@ -130,6 +128,8 @@ export default async function PlayPage({
 					</ScrollReveal>
 				</div>
 			</section>
+
+			<GiftCardCallout dict={dict} />
 
 			{/* A contextual look at the play space, placed below the practical visit details */}
 			<section className="bg-base-200 pb-16 sm:pb-20">

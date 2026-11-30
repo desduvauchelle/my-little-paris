@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { PACKAGE_GROUPS, TIME_SLOTS, VERSAILLES_TIME_SLOTS } from '@/data/party'
+import { EVENING_TIME_SLOT, PACKAGE_GROUPS, TIME_SLOTS, VERSAILLES_TIME_SLOTS } from '@/data/party'
 import dict from '@/i18n/dictionaries/en'
 import { PartyInquiryForm } from './PartyInquiryForm'
 
@@ -31,6 +31,14 @@ describe('party inquiry', () => {
 			const markup = renderToStaticMarkup(createElement(PartyInquiryForm, propsFor(item.id)))
 			for (const slot of TIME_SLOTS) expect(markup).toContain(`>${slot}</option>`)
 			expect(markup).not.toContain('>5:00 pm – 8:00 pm</option>')
+		}
+	})
+
+	it('adds the 5-7pm slot only for Vendôme Privé and Champs-Élysée', () => {
+		for (const item of packages) {
+			const markup = renderToStaticMarkup(createElement(PartyInquiryForm, propsFor(item.id)))
+			const has = markup.includes(`>${EVENING_TIME_SLOT}</option>`)
+			expect(has, item.id).toBe(item.id === 'vendome' || item.id === 'champs-elysee')
 		}
 	})
 

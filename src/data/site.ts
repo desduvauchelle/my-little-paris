@@ -59,6 +59,8 @@ export const LINKS = {
 	waiver: 'https://waiver.smartwaiver.com/v/mylittleparis/',
 	directions: 'https://maps.app.goo.gl/Hx6W7bYgCP7UjneV9',
 	hoursGoogle: 'https://goo.gl/maps/xs235PD7Z3v4p9M66',
+	/** Square online gift card order page (external, opens in a new tab). */
+	giftCards: 'https://app.squareup.com/gift/ML1286V0X4Y19/order',
 	facebook: 'https://www.facebook.com/mylittlepariscafeplay',
 	instagram: 'https://www.instagram.com/mylittlepariscafeplay/',
 	yelp: 'https://www.yelp.com/biz/my-little-paris-cafe-and-play-san-gabriel',

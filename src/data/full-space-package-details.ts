@@ -11,6 +11,8 @@ type FullSpaceDetailCategory =
 
 export interface FullSpacePackageDetail {
 	id: FullSpacePackageId
+	/** Rows not shown for this package (the cell is kept empty). */
+	hiddenRows?: FullSpaceDetailCategory[]
 	name: string
 	level: string
 	summary: string
@@ -22,7 +24,7 @@ export const FULL_SPACE_DETAIL_ROWS: Array<{ id: FullSpaceDetailCategory; label:
 	{ id: 'deposit', label: 'Deposit' },
 	{ id: 'event-time', label: 'Event time' },
 	{ id: 'appetizers', label: 'Appetizers' },
-	{ id: 'entrees', label: 'Adult entrées' },
+	{ id: 'entrees', label: 'Entrées' },
 	{ id: 'kids-entrees', label: "Kids' entrées" },
 	{ id: 'sides', label: 'Sides' },
 	{ id: 'desserts', label: 'Desserts' },
@@ -89,7 +91,6 @@ const VENDOME_DRINKS = ['Lemonade jar', 'Iced tea jar', 'Hot coffee station', 'H
 const PREMIUM_DRINKS = [
 	'Lemonade jar',
 	'Iced tea jar',
-	'Flavored sparkling water',
 	'Soda — Coke or Sprite',
 	'Hot coffee station',
 	'Hot tea station',
@@ -105,6 +106,7 @@ const ALCOHOLIC_DRINKS = [
 export const FULL_SPACE_PACKAGE_DETAILS: FullSpacePackageDetail[] = [
 	{
 		id: 'vendome',
+		hiddenRows: ['kids-entrees'],
 		name: 'Vendôme Privé',
 		level: 'Entry',
 		summary: '1 appetizer · 2 entrées · 1 side · 1 dessert · 1 drink',
@@ -117,13 +119,13 @@ export const FULL_SPACE_PACKAGE_DETAILS: FullSpacePackageDetail[] = [
 			'event-time': { selection: '2 hours', items: ['Entire venue private and closed to the public'] },
 			appetizers: { selection: 'Pick 1', items: VENDOME_APPETIZERS },
 			entrees: { selection: 'Pick 2', items: VENDOME_ENTREES },
-			'kids-entrees': { selection: 'Not included', items: [] },
+			'kids-entrees': { selection: '', items: [] },
 			sides: { selection: 'Pick 1', items: VENDOME_SIDES },
 			desserts: { selection: 'Pick 1', items: FULL_SPACE_DESSERTS },
 			drinks: { selection: 'Pick 1', items: VENDOME_DRINKS },
-			'alcoholic-drinks': { selection: 'Not included', items: [] },
+			'alcoholic-drinks': { selection: 'Beer & wine package add-on available', items: [] },
 			included: { selection: 'Included', items: ['Water fountain', 'Juice pouches for kids', 'Setup and cleanup'] },
-			'celebration-extras': { selection: 'Not included', items: [] },
+			'celebration-extras': { selection: 'Available as add-on', items: [] },
 			'add-ons': { selection: 'Optional', items: FULL_SPACE_ADD_ONS },
 		},
 	},
@@ -145,9 +147,9 @@ export const FULL_SPACE_PACKAGE_DETAILS: FullSpacePackageDetail[] = [
 			sides: { selection: 'Pick 2', items: PREMIUM_SIDES },
 			desserts: { selection: 'Pick 2', items: FULL_SPACE_DESSERTS },
 			drinks: { selection: 'Pick 2', items: PREMIUM_DRINKS },
-			'alcoholic-drinks': { selection: 'Not included', items: [] },
+			'alcoholic-drinks': { selection: 'Beer & wine package add-on available', items: [] },
 			included: { selection: 'Included', items: ['Water fountain', 'Juice pouches for kids', 'Setup and cleanup'] },
-			'celebration-extras': { selection: 'Not included', items: [] },
+			'celebration-extras': { selection: 'Available as add-on', items: [] },
 			'add-ons': { selection: 'Optional', items: FULL_SPACE_ADD_ONS },
 		},
 	},

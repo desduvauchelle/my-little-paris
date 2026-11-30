@@ -19,6 +19,7 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: string }) {
 		{ href: localizedPath('/party', locale), label: dict['nav.party'] },
 		{ href: localizedPath('/events', locale), label: dict['nav.events'] },
 		{ href: localizedPath('/gallery', locale), label: dict['nav.gallery'] },
+		{ href: LINKS.giftCards, label: dict['nav.giftcards'], external: true },
 	]
 
 	// Address and phone shortcuts. Both jump to the "Visit Us" strip above the
@@ -72,15 +73,18 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: string }) {
 
 				{/* Desktop nav */}
 				<nav className="hidden xl:flex items-center gap-5">
-					{NAV_LINKS.map((link) => (
-						<Link
-							key={link.href}
-							href={link.href}
-							className="inline-flex min-h-11 items-center text-sm text-white/85 hover:text-white transition-colors"
-						>
-							{link.label}
-						</Link>
-					))}
+					{NAV_LINKS.map((link) => {
+						const cls = 'inline-flex min-h-11 items-center text-sm text-white/85 hover:text-white transition-colors'
+						return link.external ? (
+							<a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+								{link.label}
+							</a>
+						) : (
+							<Link key={link.href} href={link.href} className={cls}>
+								{link.label}
+							</Link>
+						)
+					})}
 					<span className="flex items-center gap-3 border-l border-white/20 pl-3">{contactShortcuts}</span>
 					<span className="flex items-center gap-2 border-l border-white/20 pl-3">
 						<SocialIcon platform="facebook" href={LINKS.facebook} className="text-white/70 hover:text-white" />

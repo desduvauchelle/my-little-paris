@@ -106,6 +106,14 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: string }) {
 								</Link>
 							))}
 						</nav>
+						<a
+							href={LINKS.giftCards}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-1 inline-block text-sm text-white/70 hover:text-white"
+						>
+							{dict['footer.giftcards']}
+						</a>
 						<h3 className="font-semibold mt-5 mb-2 text-white">{dict['footer.legal']}</h3>
 						<nav className="flex flex-col gap-1">
 							<Link href={localizedPath('/legal', locale)} className="text-sm text-white/70 hover:text-white">{dict['footer.legal.notice']}</Link>

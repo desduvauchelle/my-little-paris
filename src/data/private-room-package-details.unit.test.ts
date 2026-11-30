@@ -21,4 +21,10 @@ describe('private-room package comparison data', () => {
 			'Mini quiches',
 		])
 	})
+
+	it('does not offer chicken skewers with Concorde', () => {
+		const concorde = PRIVATE_ROOM_PACKAGE_DETAILS.find((partyPackage) => partyPackage.id === 'concorde')
+
+		expect(concorde?.details.appetizers.items).toEqual(['Bruschetta', 'Caprese skewers', 'Mini quiches'])
+	})
 })

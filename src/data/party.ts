@@ -46,6 +46,10 @@ export interface PackageGroup {
 
 export const TIME_SLOTS = ['10:00 am – 12:00 pm', '1:00 pm – 3:00 pm', '4:00 pm – 6:00 pm'] as const
 
+/** Extra 2-hour evening slot offered only with the Vendôme Privé and Champs-Élysée packages. */
+export const EVENING_TIME_SLOT = '5:00 pm – 7:00 pm'
+export const EVENING_TIME_SLOT_PACKAGE_IDS: readonly string[] = ['vendome', 'champs-elysee']
+
 export const VERSAILLES_TIME_SLOTS = [
 	'10:00 am – 1:00 pm',
 	'10:30 am – 1:30 pm',

@@ -27,6 +27,7 @@ interface PackageComparisonDetail {
 	name: string
 	level: string
 	summary: string
+	hiddenRows?: string[]
 	details: Record<string, PackageDetailCell>
 }
 
@@ -293,6 +294,10 @@ export function PackageTabs({ dict, locale }: { dict: Dictionary; locale: string
 										{packageDetails.map((details) => {
 											const cell = details.details[row.id]
 
+											if (details.hiddenRows?.includes(row.id)) {
+												return <td key={details.id} className={cn(details.id === popularPackageId && 'bg-secondary/10')} />
+											}
+
 											return (
 												<td
 													key={details.id}
@@ -365,7 +370,7 @@ export function PackageTabs({ dict, locale }: { dict: Dictionary; locale: string
 						</div>
 
 						<dl className="divide-y divide-base-300">
-							{detailRows.map((row) => {
+							{detailRows.filter((row) => !selectedPackageDetails.hiddenRows?.includes(row.id)).map((row) => {
 								const cell = selectedPackageDetails.details[row.id]
 
 								return (
