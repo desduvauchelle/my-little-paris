@@ -735,6 +735,7 @@ const zh: Dictionary = {
 	'footer.alhambra': '阿罕布拉附近',
 	'footer.reserve': '立即预订',
 	'footer.giftcards': '礼品卡',
+	'footer.award.label': 'Restaurant Guru 2026 年奖项：圣盖博十大最佳甜点餐厅之一',
 	'footer.visit.heading': '到店地址',
 	'footer.languages': '我们会说英语、法语和普通话。',
 	'footer.map.title': '谷歌地图：位于圣盖博的 My Little Paris Café & Play',

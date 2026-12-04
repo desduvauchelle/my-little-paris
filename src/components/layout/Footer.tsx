@@ -6,6 +6,7 @@ import { BUSINESS, LINKS } from '@/data/site'
 import { SocialIcon } from './SocialIcon'
 import { MessageIcon, PhoneIcon } from './ContactIcons'
 import { VisitMap } from './VisitMap'
+import { RestaurantGuruBadge } from './RestaurantGuruBadge'
 
 export function Footer({ dict, locale }: { dict: Dictionary; locale: string }) {
 	const year = new Date().getFullYear()
@@ -46,6 +47,7 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: string }) {
 							<SocialIcon platform="instagram" href={LINKS.instagram} className="text-white/60 hover:text-white" />
 							<SocialIcon platform="yelp" href={LINKS.yelp} className="text-white/60 hover:text-white" />
 						</div>
+						<RestaurantGuruBadge label={dict['footer.award.label']} className="mt-6 w-fit max-w-full overflow-hidden" />
 					</div>
 
 					{/* Contact */}

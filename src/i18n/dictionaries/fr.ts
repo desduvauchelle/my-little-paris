@@ -749,6 +749,7 @@ const fr: Dictionary = {
 	'footer.alhambra': 'Près d’Alhambra',
 	'footer.reserve': 'Réserver une table',
 	'footer.giftcards': 'Cartes cadeaux',
+	'footer.award.label': "Prix Restaurant Guru 2026 : l'un des 10 meilleurs restaurants de desserts à San Gabriel",
 	'footer.visit.heading': 'Venir nous voir',
 	'footer.languages': 'Nous parlons anglais, français et mandarin.',
 	'footer.map.title': 'Carte Google indiquant My Little Paris Café & Play à San Gabriel',

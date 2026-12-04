@@ -747,6 +747,7 @@ const en = {
 	'footer.alhambra': 'Near Alhambra',
 	'footer.reserve': 'Make a Reservation',
 	'footer.giftcards': 'Gift Cards',
+	'footer.award.label': 'Restaurant Guru 2026 award: a top 10 best desserts restaurant in San Gabriel',
 	'footer.visit.heading': 'Visit Us',
 	'footer.languages': 'We speak English, French, and Mandarin.',
 	'footer.map.title': 'Google map showing My Little Paris Café & Play in San Gabriel',
