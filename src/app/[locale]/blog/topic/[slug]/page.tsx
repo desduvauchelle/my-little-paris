@@ -7,6 +7,8 @@ import { getDictionary } from '@/i18n'
 import { getDb, safeQuery } from '@/lib/db'
 import { localePrefix, localizedPath } from '@/lib/i18n-utils'
 import { buildPageMetadata } from '@/lib/seo'
+import { buildTopicAlternates, findTopicLocales } from '@/lib/topic-alternates'
+import { defaultLocale, isMultiLang, supportedLocales } from '@/i18n/config'
 
 export const revalidate = 120
 
@@ -33,9 +35,20 @@ export async function generateMetadata({
 	const page = await safeQuery(null, () => getBlogTopic(getDb(), slug, locale))
 	if (!page) return {}
 	const dict = await getDictionary(locale)
+	const path = `/blog/topic/${encodeURIComponent(page.topic.slug)}`
+	// Topics are per-locale: only advertise hreflang for locales where this
+	// exact slug exists, otherwise the alternates are 404s.
+	const existingLocales = isMultiLang
+		? await findTopicLocales(slug, locale, supportedLocales, async (other) =>
+				Boolean(await getBlogTopic(getDb(), slug, other)),
+			)
+		: []
 	return buildPageMetadata({
-		path: `/blog/topic/${encodeURIComponent(page.topic.slug)}`,
+		path,
 		locale,
+		languageAlternates: isMultiLang
+			? buildTopicAlternates({ path, currentLocale: locale, existingLocales, defaultLocale })
+			: {},
 		title: fill(dict['blog.topic.title'], { topic: page.topic.label }),
 		description: fill(dict['blog.topic.subtitle'], {
 			topic: page.topic.label,

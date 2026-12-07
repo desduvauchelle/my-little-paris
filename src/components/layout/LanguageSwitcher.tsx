@@ -1,9 +1,9 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { localizedPath } from '@/lib/i18n-utils'
 import { buildLocalePreferenceCookie } from '@/lib/locale-preference'
 import { cn } from '@/lib/utils'
+import { resolveSwitchTarget } from './switcher-target'
 
 // Short pill labels — the switcher shows the locale code, not the full name.
 const LOCALE_LABELS: Record<string, string> = {
@@ -64,24 +64,15 @@ export function LanguageSwitcher({
 		const alternate = document.head.querySelector<HTMLLinkElement>(
 			`link[rel="alternate"][hreflang="${newLocale}"]`,
 		)
-		if (alternate?.href) {
-			const url = new URL(alternate.href)
-			if (url.origin === window.location.origin) {
-				router.push(`${url.pathname}${url.search}${url.hash}`)
-				return
-			}
-		}
-
-		// Strip any existing locale prefix to recover the locale-agnostic path…
-		const segments = pathname.split('/')
-		const firstSegment = segments[1] ?? ''
-		const barePath = locales.includes(firstSegment)
-			? `/${segments.slice(2).join('/')}`
-			: pathname
-
-		// …then re-apply the prefix per the default-locale-is-bare rule. The
-		// default language gets no prefix; every other language gets `/<locale>`.
-		router.push(localizedPath(barePath, newLocale))
+		router.push(
+			resolveSwitchTarget({
+				pathname,
+				locales,
+				newLocale,
+				alternateHref: alternate?.href,
+				origin: window.location.origin,
+			}),
+		)
 	}
 
 	const onDark = variant === 'onDark'
