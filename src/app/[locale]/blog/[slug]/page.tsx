@@ -1,19 +1,21 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import {
 	getBlogPost,
 	getBlogTopicsForPost,
 	getRelatedPosts,
 	getBlogAuthorById,
 	getBusinessConfig,
+	resolveBlogRedirect,
 } from '@growth-engine/sdk-server'
 import { OptimizedBlogContent } from '@/components/blog/OptimizedBlogContent'
 import { TopicChips } from '@growth-engine/sdk-client/components'
 import { RelatedPosts } from '@/components/blog/RelatedPosts'
 import { BLOG_ARTICLE_SIZES, canOptimizeBlogImage } from '@/lib/blog-images'
 import { getDictionary } from '@/i18n'
+import { defaultLocale } from '@/i18n/config'
 import { getDb, safeQuery } from '@/lib/db'
 import { formatDate, localePrefix, localizedPath } from '@/lib/i18n-utils'
 import { buildBlogLanguageAlternates, buildUrl } from '@/lib/sitemap-shared'
@@ -66,7 +68,16 @@ export default async function BlogPostPage({
 	const dict = await getDictionary(locale)
 
 	const post = await safeQuery(null, () => getBlogPost(getDb(), slug, locale))
-	if (!post) notFound()
+	if (!post) {
+		// Renamed, unpublished, deleted or wrong-language address: 308 to where the
+		// article lives now. A failed lookup is logged by safeQuery and 404s.
+		// permanentRedirect throws, so it stays outside safeQuery.
+		const redirect = await safeQuery(null, () =>
+			resolveBlogRedirect(getDb(), slug, locale, { defaultLocale }),
+		)
+		if (redirect) permanentRedirect(redirect.path)
+		notFound()
+	}
 
 	const [relatedPosts, topics, author, business] = await Promise.all([
 		safeQuery([], () => getRelatedPosts(getDb(), post, { locale })),
