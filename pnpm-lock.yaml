@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@growth-engine/sdk-client':
-        specifier: github:recursive-solutions-ai/growth-engine-sdk-client#v0.1.190
-        version: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/18391811c1377fae5907ab5d15d7e4536f2370db(next@16.4.6(@babel/core@7.29.7)(@types/node@22.15.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(zod@3.24.0)
+        specifier: github:recursive-solutions-ai/growth-engine-sdk-client#v0.1.191
+        version: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/521bfa4f45d65837261375f0ffb46dfd9a6e2498(next@16.4.6(@babel/core@7.29.7)(@types/node@22.15.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(zod@3.24.0)
       '@growth-engine/sdk-server':
-        specifier: github:recursive-solutions-ai/growth-engine-sdk-server#v0.1.190
-        version: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/36a70f2b371ab91dd581a223f6bd4da62b0aae9c
+        specifier: github:recursive-solutions-ai/growth-engine-sdk-server#v0.1.191
+        version: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/525d491de4fcd22cc51784a3cc5609662405158e
       canvas-confetti:
         specifier: 1.9.4
         version: 1.9.4
@@ -376,9 +376,9 @@ packages:
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@growth-engine/sdk-client@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/18391811c1377fae5907ab5d15d7e4536f2370db':
-    resolution: {tarball: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/18391811c1377fae5907ab5d15d7e4536f2370db}
-    version: 0.1.190
+  '@growth-engine/sdk-client@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/521bfa4f45d65837261375f0ffb46dfd9a6e2498':
+    resolution: {tarball: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/521bfa4f45d65837261375f0ffb46dfd9a6e2498}
+    version: 0.1.191
     peerDependencies:
       next: ^14.0.0 || ^15.0.0 || ^16.0.0
       react: ^18.0.0 || ^19.0.0
@@ -387,9 +387,9 @@ packages:
       next:
         optional: true
 
-  '@growth-engine/sdk-server@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/36a70f2b371ab91dd581a223f6bd4da62b0aae9c':
-    resolution: {tarball: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/36a70f2b371ab91dd581a223f6bd4da62b0aae9c}
-    version: 0.1.190
+  '@growth-engine/sdk-server@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/525d491de4fcd22cc51784a3cc5609662405158e':
+    resolution: {tarball: https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/525d491de4fcd22cc51784a3cc5609662405158e}
+    version: 0.1.191
     hasBin: true
 
   '@humanfs/core@0.19.2':
@@ -3222,7 +3222,7 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@growth-engine/sdk-client@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/18391811c1377fae5907ab5d15d7e4536f2370db(next@16.4.6(@babel/core@7.29.7)(@types/node@22.15.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(zod@3.24.0)':
+  '@growth-engine/sdk-client@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-client/tar.gz/521bfa4f45d65837261375f0ffb46dfd9a6e2498(next@16.4.6(@babel/core@7.29.7)(@types/node@22.15.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(zod@3.24.0)':
     dependencies:
       marked: 18.1.2
       react: 19.2.4
@@ -3230,7 +3230,7 @@ snapshots:
     optionalDependencies:
       next: 16.4.6(@babel/core@7.29.7)(@types/node@22.15.3)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
 
-  '@growth-engine/sdk-server@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/36a70f2b371ab91dd581a223f6bd4da62b0aae9c':
+  '@growth-engine/sdk-server@https://codeload.github.com/recursive-solutions-ai/growth-engine-sdk-server/tar.gz/525d491de4fcd22cc51784a3cc5609662405158e':
     dependencies:
       '@libsql/client': 0.15.15
       drizzle-orm: 0.45.4(@libsql/client@0.15.15)
